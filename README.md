@@ -157,6 +157,83 @@ VITE_API_URL=http://localhost:5001
 **Important:** Never commit actual API keys, database credentials, or JWT secrets to GitHub.
 
 ---
+## 🐳 Docker Setup & Deployment
+
+Lexora supports Docker-based deployment using Docker Compose, allowing developers to build and run the application services in containers.
+
+### Prerequisites
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows/macOS) or Docker Engine (Linux).
+- Git.
+- Google Gemini API key.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/OmNavale09/Lexora.git
+cd Lexora
+```
+
+### 2. Configure Environment Variables
+
+Create your environment configuration file:
+
+**Windows (PowerShell):**
+```powershell
+Copy-Item .env.example .env
+```
+
+**Linux / macOS:**
+```bash
+cp .env.example .env
+```
+
+Add the required configuration values, including your Gemini API key and database credentials.
+
+### 3. Build and Start Lexora
+
+Run the following command from the project root:
+
+```bash
+docker compose up --build
+```
+
+Docker Compose builds and starts the configured application services, including:
+
+- React frontend
+- Node.js backend
+- Flask AI server
+- PostgreSQL database
+
+### 4. Access the Application
+
+Once all services are running, open the application in your browser:
+
+```text
+http://localhost:5173
+```
+
+*The URL and port depend on your Docker Compose configuration.*
+
+### 5. Useful Docker Commands
+
+| Command | Description |
+|---|---|
+| `docker compose up --build` | Build and start all services |
+| `docker compose up -d` | Start services in the background |
+| `docker compose down` | Stop and remove containers |
+| `docker compose logs -f` | View logs from all services |
+| `docker compose ps` | Check running services |
+| `docker compose restart` | Restart services |
+| `docker compose build` | Rebuild application images |
+
+
+### 7. Important Notes
+
+- Configure your own Gemini API key before starting the application.
+- Ensure the required legal PDF documents are available and indexed before performing legal research.
+- Never commit `.env` files or expose API keys and database credentials.
+- Ensure Docker Desktop or Docker Engine is running before executing Docker commands.
 
 ## 💻 Running Locally
 
