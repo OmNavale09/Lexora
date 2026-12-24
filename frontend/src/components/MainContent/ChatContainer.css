@@ -1,0 +1,400 @@
+
+.chat-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 40px 25px 60px;
+}
+
+/* MESSAGE BASE */
+
+.chat-message {
+    width: 100%;
+    margin-bottom: 35px;
+}
+
+/* USER MESSAGE */
+
+.user-message {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.user-message-content {
+    max-width: 75%;
+    background: #292929;
+    padding: 13px 18px;
+    border-radius: 18px;
+    border-bottom-right-radius: 5px;
+}
+
+.user-message-content p {
+    color: #eeeeee;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ASSISTANT MESSAGE */
+
+.assistant-message {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.assistant-content {
+    width: 100%;
+    color: #dedede;
+}
+
+/* ANSWER */
+
+.answer-section {
+    margin-bottom: 24px;
+}
+
+.answer-text {
+    font-size: 14px;
+    text-align: left;
+    line-height: 1.6;
+    color: #d1d1d1;
+    overflow-wrap: anywhere;
+}
+
+/* Paragraph spacing */
+.answer-text p {
+    margin: 0 0 9px;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+/* Headings */
+.answer-text h1,
+.answer-text h2,
+.answer-text h3,
+.answer-text h4 {
+    color: #eeeeee;
+    line-height: 1.4;
+    margin: 16px 0 8px;
+}
+
+.answer-text h1 { font-size: 20px; }
+.answer-text h2 { font-size: 18px; }
+.answer-text h3 { font-size: 16px; }
+.answer-text h4 { font-size: 14px; }
+
+/* Bullet and numbered lists */
+.answer-text ul,
+.answer-text ol {
+    padding-left: 24px;
+    margin: 6px 0 10px;
+}
+
+.answer-text ul {
+    list-style-type: disc;
+}
+
+.answer-text ol {
+    list-style-type: decimal;
+}
+
+.answer-text li {
+    margin: 3px 0;
+    padding-left: 2px;
+    line-height: 1.6;
+}
+
+.answer-text li::marker {
+    color: #a78bfa;
+}
+
+/* Prevent extra paragraph spacing inside bullets */
+.answer-text li p {
+    margin: 0;
+}
+
+/* Nested lists */
+.answer-text li ul,
+.answer-text li ol {
+    margin: 4px 0;
+}
+
+/* Bold text */
+.answer-text strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Blockquotes */
+.answer-text blockquote {
+    border-left: 3px solid #a78bfa;
+    padding-left: 12px;
+    margin: 10px 0;
+    color: #aaa;
+}
+
+/* Code */
+.answer-text code {
+    background: #303030;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+.answer-text pre {
+    background: #252525;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+/* Tables */
+.answer-text table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+.answer-text th,
+.answer-text td {
+    border: 1px solid #444;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+.answer-text th {
+    background: #302b46;
+}
+
+/* Horizontal divider */
+.answer-text hr {
+    border: none;
+    border-top: 1px solid #444;
+    margin: 14px 0;
+}
+
+/* CITED SECTIONS */
+
+.cited-sections {
+    margin-top: 30px;
+}
+
+.cited-sections-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.cited-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #eeeeee;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cited-title svg {
+    color: #a78bfa;
+}
+
+.section-count {
+    font-size: 11px;
+    color: #999;
+    background: #252525;
+    border: 1px solid #363636;
+    padding: 5px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* INDIVIDUAL LEGAL SECTION */
+
+.sections-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.legal-section-card {
+    background: #1c1c1c;
+    border: 1px solid #343434;
+    border-radius: 11px;
+    padding: 16px 18px;
+    transition: border-color 0.2s ease;
+}
+
+.legal-section-card:hover {
+    border-color: #555;
+}
+
+.legal-section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.legal-section-heading svg {
+    color: #a78bfa;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.legal-section-heading h4 {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #eeeeee;
+    margin: 0;
+}
+
+.legal-section-text {
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: #a9a9a9;
+    margin: 0;
+    padding-left: 26px;
+    overflow-wrap: anywhere;
+}
+
+/* LOADING */
+
+.research-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #a78bfa;
+    font-size: 13px;
+}
+
+.loading-icon {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ERROR */
+
+.message-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #f08080;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .chat-container {
+        padding: 25px 18px 45px;
+    }
+
+    .user-message-content {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .chat-container {
+        padding: 20px 14px 40px;
+    }
+
+    .user-message-content {
+        max-width: 92%;
+        padding: 11px 14px;
+    }
+
+    .user-message-content p {
+        font-size: 13px;
+    }
+
+    .answer-text {
+        font-size: 13px;
+    }
+
+    .legal-section-card {
+        padding: 13px;
+    }
+
+    .legal-section-text {
+        padding-left: 0;
+        font-size: 12px;
+    }
+
+    .cited-sections-header {
+        align-items: flex-start;
+    }
+}
+.pin-section-btn {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    color: #888;
+    padding: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pin-section-btn:hover {
+    background: #303030;
+    color: #fff;
+}
+
+.pin-section-btn.pinned {
+    color: #a78bfa;
+    background: #302747;
+}
+
+.pin-section-btn.pinned svg {
+    fill: #a78bfa;
+}
+
+.user-message {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 20px 0 30px;
+}
+
+.user-message-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    max-width: 75%;
+}
+
+.user-message-bubble {
+    background: #302b46;
+    color: #c4b5fd;
+    border: 1px solid #484064;
+    border-radius: 16px 16px 4px 16px;
+    padding: 12px 17px;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.user-message-bubble:hover {
+    background: #393250;
+    color: #d5caff;
+}
+
+@media (max-width: 768px) {
+    .user-message-content {
+        max-width: 90%;
+    }
+}

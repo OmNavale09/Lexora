@@ -1,0 +1,69 @@
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:5001
+        VITE_AI_SERVER_URL: http://localhost:5000
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+      - ai-server
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "5001:5001"
+    environment:
+      PORT: 5001
+      CLIENT_URL: http://localhost:8080
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_REGISTER_SECRET: ${ADMIN_REGISTER_SECRET}
+      AI_SERVER_URL: http://ai-server:5000
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_HOST: postgres
+      DB_NAME: ${DB_NAME}
+      DB_PORT: 5432
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ai-server:
+        condition: service_started
+    restart: unless-stopped
+
+  ai-server:
+    build:
+      context: ./ai-server
+    ports:
+      - "5000:5000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+    volumes:
+      - ./ai-server/chroma_langchain_db:/app/chroma_langchain_db
+      - ./ai-server/legal_documents:/app/legal_documents
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

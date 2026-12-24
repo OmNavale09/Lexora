@@ -1,0 +1,168 @@
+
+@baseUrl = http://localhost:5000
+
+### 1. Test Flask server
+GET {{baseUrl}}/
+
+###
+
+### 2. Upload a legal PDF
+POST {{baseUrl}}/upload
+Content-Type: multipart/form-data; boundary=----LegalBoundary
+
+------LegalBoundary
+Content-Disposition: form-data; name="file"; filename="IT_Act_2000.pdf"
+Content-Type: application/pdf
+
+< ./legal_documents/IT_Act_2000.pdf
+------LegalBoundary--
+
+###
+
+### 3. Ask a legal research question
+POST {{baseUrl}}/chat
+Content-Type: application/json
+
+{
+    "question": "What are the penalties for damage to a computer system under the Information Technology Act, 2000?"
+}
+
+###
+
+### 4. Ask about data protection
+POST {{baseUrl}}/chat
+Content-Type: application/json
+
+{
+    "question": "What obligations does the Digital Personal Data Protection Act, 2023 impose on a Data Fiduciary?"
+}
+
+###
+
+### 5. Test an unsupported question
+POST {{baseUrl}}/chat
+Content-Type: application/json
+
+{
+    "question": "What is the legal punishment for theft under the Indian Penal Code?"
+}
+
+### 6. Test question with no supporting evidence
+POST {{baseUrl}}/chat
+Content-Type: application/json
+
+{
+    "question": "What are the legal requirements for registering a marriage in Maharashtra?"
+}
+
+### 7. Document discovery - Should redirect to Document Library
+POST {{baseUrl}}/chat
+Content-Type: application/json
+
+{
+    "question": "Which legal documents are available in your knowledge base?"
+}
+
+###
+
+### 8. Document discovery - Uploaded PDFs
+POST {{baseUrl}}/chat
+Content-Type: application/json
+
+
+{
+    "question": "Show me all uploaded PDF documents."
+}
+
+###
+
+### 9. Knowledge base coverage
+POST {{baseUrl}}/chat
+Content-Type: application/json
+
+
+{
+    "question": "Does the knowledge base contain any Supreme Court judgments related to data protection?"
+}
+
+###
+
+### 10. Ambiguous question
+POST {{baseUrl}}/chat
+Content-Type: application/json
+
+
+{
+    "question": "What is the penalty for this?"
+}
+
+###
+
+### 11. Multi-part legal question
+POST {{baseUrl}}/chat
+Content-Type: application/json
+
+
+{
+    "question": "Explain the obligations of a Data Fiduciary under the DPDP Act and the penalties for non-compliance."
+}
+
+###
+
+### 12. General conversation
+POST {{baseUrl}}/chat
+Content-Type: application/json
+
+{
+    "question": "Give me Section 8 of the Digital Personal Data Protection Act, 2023."
+}
+
+### Delete DPDP Act 2023
+DELETE http://127.0.0.1:5000/delete/DigitalPersonalDataProtectionAct2023.pdf
+
+
+### Delete Information Technology Act 2000
+DELETE http://127.0.0.1:5000/delete/InformationTechnologyAct2000.pdf
+
+
+### Delete Information Technology Rules 2021
+DELETE http://127.0.0.1:5000/delete/InformationTechnologyRules2021.pdf
+
+
+### Test 1: Retrieve DPDP Act Section 8
+POST http://127.0.0.1:5000/test-retrieval
+Content-Type: application/json
+
+{
+    "query": "Explain the general obligations of a Data Fiduciary under Section 8 of the DPDP Act 2023."
+}
+
+###
+
+### Test 2: Retrieve consent provisions
+POST http://127.0.0.1:5000/test-retrieval
+Content-Type: application/json
+
+{
+    "query": "What are the requirements for obtaining valid consent under the DPDP Act 2023?"
+}
+
+###
+
+### Test 3: Retrieve IT Act intermediary provisions
+POST http://127.0.0.1:5000/test-retrieval
+Content-Type: application/json
+
+{
+    "query": "Explain the due diligence requirements of intermediaries under the Information Technology Rules 2021."
+}
+
+###
+
+### Test 4: Test multiple relevant sections
+POST http://127.0.0.1:5000/test-retrieval
+Content-Type: application/json
+
+{
+    "query": "Explain Section 8 of the DPDP Act."
+}

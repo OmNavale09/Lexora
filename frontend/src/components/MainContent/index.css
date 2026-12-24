@@ -1,0 +1,64 @@
+
+.main-content {
+  flex: 1;
+  height: 100vh;
+  background: #212121;
+  color: #ececec;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.main-workspace {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    width: 100%;
+  }
+}
+
+
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  height: 100dvh;
+  background: #212121;
+  color: #ececec;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.main-workspace {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .main-content {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .main-content {
+    width: 100%;
+    min-width: 0;
+  }
+}

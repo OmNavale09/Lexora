@@ -1,0 +1,222 @@
+
+.document-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.document-modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    background: #1c1c1c;
+    border: 1px solid #383838;
+    border-radius: 15px;
+    overflow: hidden;
+    color: #eeeeee;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+}
+
+.document-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 24px;
+    border-bottom: 1px solid #333;
+}
+
+.document-modal-header h2 {
+    font-size: 19px;
+    margin: 0 0 5px;
+}
+
+.document-modal-header p,
+.document-summary p {
+    color: #929292;
+    font-size: 13px;
+    margin: 0;
+}
+
+.document-icon-btn,
+.document-refresh-btn,
+.document-download-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #aaa;
+    border: none;
+    cursor: pointer;
+    border-radius: 7px;
+    padding: 8px;
+}
+
+.document-icon-btn:hover,
+.document-refresh-btn:hover,
+.document-download-btn:hover {
+    background: #303030;
+    color: #fff;
+}
+
+.document-summary {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 18px 24px;
+    padding: 15px;
+    background: #252525;
+    border: 1px solid #373737;
+    border-radius: 10px;
+}
+
+.document-summary-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #332e48;
+    color: #b9a7ff;
+    border-radius: 9px;
+}
+
+.document-summary h3 {
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.document-refresh-btn {
+    margin-left: auto;
+}
+
+.document-list {
+    padding: 0 24px;
+    overflow-y: auto;
+    min-height: 150px;
+}
+
+.document-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 5px;
+    border-bottom: 1px solid #303030;
+}
+
+.document-file-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #302b42;
+    color: #b9a7ff;
+    border-radius: 9px;
+}
+
+.document-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.document-info h4 {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0 0 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.document-info p {
+    color: #929292;
+    font-size: 11px;
+    margin: 0;
+}
+
+.document-download-btn {
+    flex-shrink: 0;
+}
+
+.document-state {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: #929292;
+    font-size: 13px;
+    text-align: center;
+}
+
+.document-state h3 {
+    color: #ddd;
+    margin: 0;
+}
+
+.document-state p {
+    margin: 0;
+}
+
+.document-error {
+    color: #f18b8b;
+}
+
+.document-error button {
+    background: #343044;
+    color: #c5b6ff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.document-modal-footer {
+    padding: 15px 24px;
+    border-top: 1px solid #333;
+    color: #777;
+    font-size: 11px;
+}
+
+.refresh-spinning {
+    animation: document-spin 1s linear infinite;
+}
+
+@keyframes document-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .document-modal {
+        max-height: 85vh;
+    }
+
+    .document-modal-header,
+    .document-modal-footer {
+        padding: 17px;
+    }
+
+    .document-summary {
+        margin: 15px;
+    }
+
+    .document-list {
+        padding: 0 15px;
+    }
+
+    .document-info h4 {
+        font-size: 12px;
+    }
+}

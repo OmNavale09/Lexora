@@ -1,0 +1,84 @@
+### Base URL
+@baseUrl = http://localhost:5001
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjEiLCJlbWFpbCI6Im9tQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk3NzQ0OTM1LCJleHAiOjE3OTgzNDk3MzV9.-TURXIT2LefacUwbsWaIXCh6G2Ht93wovOr7Nb5QbHU
+@matterId = PASTE_MATTER_ID_HERE
+
+###
+POST http://localhost:5001/auth/register-admin
+Content-Type: application/json
+
+{
+    "name": "Admin",
+    "email": "admin@lexora.com",
+    "password": "admin123",
+    "adminSecret": "Legal_Admi"
+}
+
+### 1. Register User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "name": "Om Navale",
+    "email": "om@example.com",
+    "password": "password123"
+}
+
+###
+
+### 2. Login User
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "om@example.com",
+    "password": "password123"
+}
+
+###
+
+### 3. Get Current User (Protected Route)
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### 1. Create New Research Matter
+POST {{baseUrl}}/api/matters
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+"question": "What are the obligations of a data fiduciary under the Digital Personal Data Protection Act, 2023?"
+}
+
+
+###2. Create Matter - Another Question
+POST {{baseUrl}}/api/matters
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+"question": "Explain the penalties applicable for failure to implement reasonable security safeguards under Indian data protection law."
+}
+
+
+###3. Continue Existing Matter
+POST {{baseUrl}}/api/matters/12/chat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+"question": "Can you explain the responsibilities of a data fiduciary in more detail?"
+}
+
+### Get Matter Details 
+GET {{baseUrl}}/api/matters/12
+Authorization: Bearer {{token}}
+
+### Delete Matter 
+DELETE {{baseUrl}}/api/matters/11
+Authorization: Bearer {{token}}
+
+### Get all matters for authenticated user
+GET http://localhost:5001/api/matters
+Authorization: Bearer {{token}}
+Content-Type: application/json

@@ -1,0 +1,158 @@
+
+.welcome-screen {
+  flex: 1;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.welcome-content {
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+}
+
+.welcome-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a99cff;
+  background: #302b50;
+  border-radius: 18px;
+}
+
+.welcome-content h1 {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  color: #f0f0f0;
+}
+
+.welcome-content h1 span {
+  color: #a99cff;
+}
+
+.welcome-description {
+  max-width: 510px;
+  margin: 14px auto 35px;
+  color: #999;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.suggestion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  text-align: left;
+}
+
+.suggestion-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 17px;
+  background: #292929;
+  border: 1px solid #383838;
+  border-radius: 12px;
+  color: #eee;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s ease;
+}
+
+.suggestion-card:hover {
+  background: #303030;
+  border-color: #6558d3;
+  transform: translateY(-2px);
+}
+
+.suggestion-icon {
+  color: #a99cff;
+  margin-top: 2px;
+}
+
+.suggestion-details h4 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.suggestion-details p {
+  font-size: 12px;
+  color: #999;
+  line-height: 1.5;
+}
+
+.welcome-disclaimer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 27px;
+  font-size: 11px;
+  color: #777;
+}
+
+@media (max-width: 600px) {
+  .welcome-screen {
+    padding: 30px 16px;
+  }
+
+  .welcome-content h1 {
+    font-size: 27px;
+  }
+
+  .suggestion-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-description {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .welcome-screen {
+    padding: 30px 20px;
+    min-height: auto;
+  }
+
+  .welcome-content {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 600px) {
+  .welcome-screen {
+    padding: 25px 16px;
+  }
+
+  .welcome-content h1 {
+    font-size: 26px;
+  }
+
+  .welcome-description {
+    font-size: 13px;
+    margin-bottom: 25px;
+  }
+
+  .suggestion-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .suggestion-card {
+    padding: 14px;
+  }
+
+  .welcome-disclaimer {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+}
