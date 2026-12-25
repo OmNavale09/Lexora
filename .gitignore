@@ -102,3 +102,4 @@ htmlcov/
 # Docker
 # =====================================
 .docker/
+!database/lexora_backup.dump
