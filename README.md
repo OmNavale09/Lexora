@@ -2,18 +2,38 @@
 
 **Lexora** is an AI-powered legal research assistant designed to help legal associates research Indian Information Technology and data protection laws efficiently.
 
-Built using Retrieval-Augmented Generation (RAG), CrewAI, and Google's Gemini API, Lexora retrieves relevant legal provisions, verifies supporting evidence, and generates structured answers with references to the applicable Acts, Sections, and Rules.
+Built using Retrieval-Augmented Generation (RAG), CrewAI, and Google's Gemini API, Lexora retrieves relevant legal provisions, verifies supporting evidence, and generates structured answers with references to applicable Acts, Sections, and Rules.
 
 Unlike a general-purpose AI chatbot, Lexora focuses on **evidence-backed legal research**, prioritizing accuracy, traceability, and transparency.
 
 ---
+## 🔐 Demo Access
+
+You can explore Lexora using the following demo accounts:
+
+### 👤 Demo User Account
+
+| Field | Credentials |
+|---|---|
+| Email | `om@example.com` |
+| Password | `password123` |
+| Role | User |
+
+### 🛡️ Admin Account
+
+| Field | Credentials |
+|---|---|
+| Email | `admin@lexora.com` |
+| Password | `admin123` |
+| Role | Administrator |
+
 
 ## 🚀 Key Features
 
 - **AI-Powered Legal Research:** Ask natural-language questions about Indian IT and data protection laws.
 - **Retrieval-Augmented Generation (RAG):** Retrieves relevant legal provisions from an indexed legal document collection using ChromaDB.
 - **Multi-Agent AI Orchestration:** Uses CrewAI to coordinate specialized agents for research planning, evidence retrieval, verification, and answer generation.
-- **Evidence Verification:** Checks retrieved legal evidence before generating the final response.
+- **Evidence Verification:** Evaluates retrieved legal evidence before generating the final response.
 - **Legal Citations:** Provides references to relevant Acts, Sections, and Rules along with supporting legal extracts.
 - **Evidence-Based Responses:** Avoids unsupported legal claims and communicates when sufficient evidence is unavailable.
 - **Research History:** Organizes research conversations into matters and threads.
@@ -41,23 +61,23 @@ Lexora uses a multi-stage AI research pipeline powered by CrewAI.
              User Question
                    |
                    v
-          Research Planner
+            Research Planner
                    |
                    v
-          Evidence Retrieval
+           Evidence Retrieval
                    |
                    v
-          ChromaDB Vector DB
+           ChromaDB Vector DB
                    |
                    v
-          Evidence Verifier
+           Evidence Verifier
                    |
                    v
-           Answer Generator
+            Answer Generator
                    |
                    v
-        Structured Legal Answer
-        + Citations + Extracts
+         Structured Legal Answer
+          + Citations + Extracts
 ```
 
 ---
@@ -78,7 +98,7 @@ Lexora uses a multi-stage AI research pipeline powered by CrewAI.
 | Database | PostgreSQL |
 | Authentication | JWT, Cookies |
 | Document Processing | PDF document loaders |
-| Deployment | Docker, Docker Compose |
+| Containerization | Docker, Docker Compose |
 
 ---
 
@@ -91,6 +111,8 @@ The current legal knowledge base focuses on Indian IT and data protection legisl
 3. **Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021**
 
 The document ingestion pipeline processes legal PDFs, generates embeddings, and stores searchable document chunks in ChromaDB.
+
+The knowledge base can be extended by adding and indexing additional legal documents.
 
 ---
 
@@ -106,60 +128,87 @@ Lexora/
 │   │   ├── App.jsx
 │   │   └── index.css
 │   ├── package.json
-│   └── .env.example
+│   └── Dockerfile
 │
 ├── backend/
 │   ├── middleware/
 │   ├── config/
 │   ├── server.js
 │   ├── package.json
-│   └── .env.example
+│   └── Dockerfile
 │
 ├── ai-server/
 │   ├── legal_documents/
+│   ├── chroma_langchain_db/
 │   ├── app.py
 │   ├── requirements.txt
-│   └── .env.example
+│   └── Dockerfile
+│
+├── database/
 │
 ├── docker-compose.yml
+├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
+*Local environment files, vector database data, private legal documents, and database backups are excluded from Git.*
 
 ---
 
 ## ⚙️ Environment Variables
 
-Create `.env` files in the respective application directories.
+Lexora uses environment variables to configure its application services.
 
-### Backend
+Create the root `.env` file using the supplied template:
 
-```env
-PORT=5001
-DATABASE_URL=your_postgresql_connection_string
-JWT_SECRET=your_jwt_secret
-AI_SERVER_URL=http://localhost:5000
+```powershell
+Copy-Item .env.example .env
 ```
 
-### AI Server
+Configure the required values.
+
+### Root / Docker Configuration
 
 ```env
+# Gemini API
 GEMINI_API_KEY=your_gemini_api_key
+
+# Authentication
+JWT_SECRET=your_jwt_secret
+ADMIN_REGISTER_SECRET=your_admin_registration_secret
+
+# PostgreSQL
+DB_USER=postgres
+DB_PASSWORD=your_database_password
+DB_NAME=legal_research
 ```
+
+Use the same PostgreSQL credentials consistently in your Docker Compose configuration.
 
 ### Frontend
 
 ```env
 VITE_API_URL=http://localhost:5001
+VITE_AI_SERVER_URL=http://localhost:5000
 ```
 
-**Important:** Never commit actual API keys, database credentials, or JWT secrets to GitHub.
+The Docker Compose frontend build configuration should use the appropriate build-time API URLs.
+
+### Important
+
+- Never commit actual API keys, database credentials, or JWT secrets.
+- Keep `.env` files private.
+- Use `.env.example` to document required configuration variables.
+- Configure your own Gemini API key for AI-powered research.
 
 ---
-## 🐳 Docker Setup & Deployment
 
-Lexora supports Docker-based deployment using Docker Compose, allowing developers to build and run the application services in containers.
+## 🐳 Docker Setup
+
+Lexora supports Docker-based execution using Docker Compose.
+
+Docker allows the frontend, backend, AI server, and PostgreSQL database to run in separate containers.
 
 ### Prerequisites
 
@@ -176,46 +225,68 @@ cd Lexora
 
 ### 2. Configure Environment Variables
 
-Create your environment configuration file:
-
 **Windows (PowerShell):**
+
 ```powershell
 Copy-Item .env.example .env
 ```
 
 **Linux / macOS:**
+
 ```bash
 cp .env.example .env
 ```
 
-Add the required configuration values, including your Gemini API key and database credentials.
+Open `.env` and configure the required secrets and database credentials.
 
-### 3. Build and Start Lexora
+### 3. Prepare the Legal Knowledge Base
 
-Run the following command from the project root:
+The legal PDFs and ChromaDB data are maintained separately from the public Git repository.
+
+Before using legal research functionality:
+
+- Place the required legal PDF documents in `ai-server/legal_documents/`.
+- Ensure the documents have been indexed into ChromaDB.
+- Ensure the ChromaDB directory is available at `ai-server/chroma_langchain_db/`.
+
+If you are starting with an empty knowledge base, use the application's document ingestion functionality to upload and index the required PDFs.
+
+### 4. Build and Start Lexora
+
+Run this command from the project root:
 
 ```bash
 docker compose up --build
 ```
 
-Docker Compose builds and starts the configured application services, including:
+Docker Compose builds and starts the configured services:
 
 - React frontend
 - Node.js backend
 - Flask AI server
 - PostgreSQL database
 
-### 4. Access the Application
+### 5. Access the Application
 
-Once all services are running, open the application in your browser:
+Once the services are running, open:
 
 ```text
 http://localhost:8080
 ```
 
-*The URL and port depend on your Docker Compose configuration.*
+The backend is available at:
 
-### 5. Useful Docker Commands
+```text
+http://localhost:5001
+```
+
+The AI server is available at:
+
+```text
+http://localhost:5000
+```
+
+### 6. Useful Docker Commands
 
 | Command | Description |
 |---|---|
@@ -226,21 +297,27 @@ http://localhost:8080
 | `docker compose ps` | Check running services |
 | `docker compose restart` | Restart services |
 | `docker compose build` | Rebuild application images |
+| `docker compose down -v` | Stop services and remove named volumes |
 
+**Warning:** `docker compose down -v` removes the PostgreSQL named volume and its stored data. Do not use it if you want to preserve your database.
 
 ### 7. Important Notes
 
-- Configure your own Gemini API key before starting the application.
-- Ensure the required legal PDF documents are available and indexed before performing legal research.
-- Never commit `.env` files or expose API keys and database credentials.
-- Ensure Docker Desktop or Docker Engine is running before executing Docker commands.
+- Docker Desktop or Docker Engine must be running.
+- Configure your Gemini API key before starting the application.
+- Ensure the required legal documents are available and indexed.
+- PostgreSQL data is persisted through the configured Docker volume.
+- ChromaDB and legal documents use the configured bind-mounted directories.
+- Never expose API keys or database credentials in your public repository.
 
-## 💻 Running Locally
+---
+
+## 💻 Running Locally (Without Docker)
 
 ### Prerequisites
 
 - Node.js and npm
-- Python 3.10+
+- Python 3.12
 - PostgreSQL
 - Google Gemini API key
 
@@ -253,9 +330,17 @@ cd Lexora
 
 ### 2. Configure Environment Variables
 
-Create the required `.env` files using the environment variable templates provided in each service.
+Create the required `.env` files using the supplied environment templates.
 
-### 3. Start the Backend
+Configure PostgreSQL, authentication secrets, API URLs, and the Gemini API key.
+
+Ensure the PostgreSQL database exists and the required tables have been initialized.
+
+### 3. Start PostgreSQL
+
+Start your local PostgreSQL service and ensure the database connection settings match your backend configuration.
+
+### 4. Start the Backend
 
 ```bash
 cd backend
@@ -263,7 +348,9 @@ npm install
 npm start
 ```
 
-### 4. Start the AI Server
+The backend runs on port `5001`.
+
+### 5. Start the AI Server
 
 ```bash
 cd ai-server
@@ -271,14 +358,16 @@ cd ai-server
 python -m venv venv
 ```
 
-Activate the virtual environment:
+Activate the virtual environment.
 
 **Windows:**
-```bash
+
+```powershell
 venv\Scripts\activate
 ```
 
 **Linux / macOS:**
+
 ```bash
 source venv/bin/activate
 ```
@@ -295,7 +384,11 @@ Start Flask:
 python app.py
 ```
 
-### 5. Start the Frontend
+The AI server runs on port `5000`.
+
+### 6. Start the Frontend
+
+Open another terminal:
 
 ```bash
 cd frontend
@@ -303,19 +396,26 @@ npm install
 npm run dev
 ```
 
-Open the frontend URL displayed in your terminal.
+Open the frontend URL displayed in the terminal, typically:
 
-*Ensure PostgreSQL is running, the database is configured, and the required legal documents have been indexed before starting research.*
+```text
+http://localhost:5173
+```
+
+Ensure your backend CORS configuration allows the local Vite origin (`http://localhost:5173`) as well as the Docker frontend origin (`http://localhost:8080`).
 
 ---
 
 ## 🔐 Security
+
+Lexora incorporates the following security mechanisms:
 
 - JWT-based authentication.
 - Role-based access control for administrators and associates.
 - Environment-based secret management.
 - Protected API routes.
 - User-specific research matters and conversation history.
+- Separation of application services through Docker containers.
 
 ---
 
@@ -330,37 +430,50 @@ By combining multi-agent orchestration with Retrieval-Augmented Generation, Lexo
 ## 📸 Application Preview
 
 ### Login & Authentication
+
 ![Lexora Login](screenshots/login.png)
 
 ### Admin Dashboard
+
 ![Admin Dashboard](screenshots/admin-dashboard.png)
 
 ### AI-Powered Legal Research
+
 ![Legal Research](screenshots/research.png)
 
 ### Responsive Legal Research
+
 ![Responsive Research](screenshots/research-responsive.png)
 
 ### Document Library
+
 ![Document Library](screenshots/documents.png)
 
 ### Pinned Legal Sections
+
 ![Pinned Sections](screenshots/pinned-sections.png)
 
 ### Responsive Pinned Sections
+
 ![Responsive Pinned Sections](screenshots/pinned-sections-responsive.png)
 
 ### Legal Section Search
+
 ![Section Search](screenshots/sections-search.png)
 
 ### User Activity Logs
+
 ![User Logs](screenshots/user-logs.png)
+
+---
 
 ## ⚠️ Disclaimer
 
 Lexora is an AI-assisted legal research tool intended for informational and research purposes.
 
-Its generated responses should be independently verified against the original legislation and applicable legal authorities. It does not replace professional legal advice or the judgment of a qualified legal practitioner.
+Its generated responses should be independently verified against the original legislation and applicable legal authorities.
+
+It does not replace professional legal advice or the judgment of a qualified legal practitioner.
 
 ---
 
