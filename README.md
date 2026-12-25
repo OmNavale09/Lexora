@@ -210,7 +210,7 @@ Docker Compose builds and starts the configured application services, including:
 Once all services are running, open the application in your browser:
 
 ```text
-http://localhost:5173
+http://localhost:8080
 ```
 
 *The URL and port depend on your Docker Compose configuration.*
