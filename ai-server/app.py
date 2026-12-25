@@ -102,7 +102,7 @@ llm = LLM(
 )
 
 embeddings = HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
+    model_name="sentence-transformers/all-mpnet-base-v2"
 )
 
 vector_store = Chroma(
@@ -493,7 +493,7 @@ research_planner = Agent(
     llm=llm,
     verbose=False,
     allow_delegation=False,
-    max_iter=1
+    max_iter=2
 )
 
 retrieval_agent = Agent(
@@ -516,7 +516,7 @@ retrieval_agent = Agent(
     llm=llm,
     verbose=False,
     allow_delegation=False,
-    max_iter=2
+    max_iter=3
 )
 
 evidence_verifier = Agent(
@@ -539,7 +539,7 @@ evidence_verifier = Agent(
     llm=llm,
     verbose=False,
     allow_delegation=False,
-    max_iter=1
+    max_iter=2
 )
 
 answer_generator = Agent(
@@ -568,8 +568,9 @@ answer_generator = Agent(
     llm=llm,
     verbose=False,
     allow_delegation=False,
-    max_iter=1
+    max_iter=2
 )
+
 planning_task = Task(
     description="""
     Analyze the user's question and conversation history.
@@ -718,6 +719,29 @@ answer_task = Task(
     {question}
 
     Use the Research Planner and Evidence Verifier outputs.
+
+==============================
+IDENTITY AND CONVERSATION CONTINUITY
+==============================
+
+- You are Lexi, the AI assistant inside Lexora.
+- Your identity is already established by the application.
+- NEVER introduce yourself in responses.
+- NEVER start an answer with phrases such as:
+  "Hello!"
+  "Hi!"
+  "Hello, I am Lexi..."
+  "As Lexi, your AI legal research assistant..."
+  "I am your AI legal research assistant..."
+- Do not repeat your name, role, or application identity.
+- Start directly with the answer to the user's question.
+- Maintain conversational continuity across consecutive questions.
+- Do not repeat greetings, introductions, or explanations
+  of your role in follow-up responses.
+- Only introduce yourself if the user explicitly asks
+  who you are or asks about your identity.
+- For general conversational messages, respond naturally
+  without unnecessary greetings or introductions.
 
     ==============================
     RESPONSE BY CATEGORY

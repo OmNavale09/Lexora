@@ -9,7 +9,7 @@
 *.key
 
 # =====================================
-# Node.js (Backend & Frontend)
+# Node.js (Frontend & Backend)
 # =====================================
 node_modules/
 **/node_modules/
@@ -35,12 +35,10 @@ venv/
 .venv/
 env/
 ENV/
+.Python
 
 # Python packaging
-.Python
-build/
 develop-eggs/
-dist/
 downloads/
 eggs/
 *.egg-info/
@@ -52,6 +50,9 @@ chroma_langchain_db/
 **/chroma_langchain_db/
 .chroma/
 
+# Local legal documents and uploaded PDFs
+ai-server/legal_documents/
+**/legal_documents/
 
 # =====================================
 # Database & Local Data
@@ -61,8 +62,6 @@ chroma_langchain_db/
 *.db
 *.dump
 *.sql
-
-# PostgreSQL local data
 pgdata/
 postgres_data/
 
@@ -73,7 +72,7 @@ postgres_data/
 logs/
 
 # =====================================
-# IDE & Operating System
+# IDE & OS
 # =====================================
 .vscode/
 .idea/
@@ -82,13 +81,14 @@ Thumbs.db
 desktop.ini
 
 # =====================================
-# Testing & Coverage
+# Testing & Cache
 # =====================================
 coverage/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 htmlcov/
+.cache/
 
 # =====================================
 # Temporary Files
@@ -97,3 +97,8 @@ htmlcov/
 *.temp
 *.swp
 *.bak
+
+# =====================================
+# Docker
+# =====================================
+.docker/
